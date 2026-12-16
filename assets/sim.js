@@ -30,7 +30,7 @@ document.querySelectorAll('[data-sim]').forEach(function(root){
    '<div class="navf">'+back()+'<button type="button" class="btn" data-send>Demander mon estimation</button></div><div class="alert" id="s-er" hidden></div>';}
   root.innerHTML=h;var q=root.querySelector('.q');if(S.touched&&q)q.focus();
  }
- root.addEventListener('change',function(e){if(e.target.name==='o'){S.a[Q[S.i].k]=e.target.value;S.touched=1;setTimeout(function(){S.i++;draw();},180);}});
+ root.addEventListener('click',function(e){var o=e.target;if(o&&o.name==='o'&&!S.busy){S.busy=1;S.a[Q[S.i].k]=o.value;S.touched=1;setTimeout(function(){S.busy=0;S.i++;draw();},180);}});
  root.addEventListener('click',function(e){
   if(e.target.closest('[data-b]')){S.i--;S.touched=1;draw();}
   if(e.target.closest('[data-n]')){var v=root.querySelector('#s-c').value.trim();if(v.length<2){root.querySelector('#s-e').className='em on';return;}S.a.commune=v;S.i++;S.touched=1;draw();}
