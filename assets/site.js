@@ -141,7 +141,7 @@ function Form(root){
   var fd=new FormData();
   fd.append('_subject',(kind==='rappel'?'Rappel demandé : ':'Demande '+typeLabel(S.type).toLowerCase()+' : ')+S.nom+' ('+S.ville+')');
   fd.append('_template','table');fd.append('_captcha','false');
-  if(S.email){fd.append('_replyto',S.email);fd.append('email',S.email);fd.append('_autoresponse','Bonjour, votre demande a bien été reçue par Émile Mayer, antiquaire, brocanteur et débarras. Il vous recontacte rapidement au numéro indiqué. Pour une demande urgente : 07 60 47 00 29.');}
+  if(S.email){fd.append('_replyto',S.email);fd.append('email',S.email);}
   fd.append('Type de demande',kind==='rappel'?'Rappel téléphonique':typeLabel(S.type));
   fd.append('Nom et prénom',S.nom);fd.append('Téléphone',S.tel);fd.append('E-mail',S.email||'Non renseigné');fd.append('Ville',S.ville);
   if(kind!=='rappel'){fd.append('Description',S.desc);fd.append('Disponibilités',S.dispo.join(', ')||'Non précisé');fd.append('Photos jointes',String(S.photos.length));S.photos.forEach(function(p){fd.append('attachment',p.blob,p.name);});}

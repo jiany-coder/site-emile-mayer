@@ -39,7 +39,7 @@ document.querySelectorAll('[data-sim]').forEach(function(root){
    root.querySelector('#s-te').className=telOk(t)?'em':'em on';root.querySelector('#s-me').className=mailOk(m)?'em':'em on';
    if(!telOk(t)||!mailOk(m))return;
    if(root.querySelector('input[name=_honey]').value)return;
-   var fd=new FormData();fd.append('_subject','Simulateur débarras : '+(S.a.commune||''));fd.append('_template','table');fd.append('_captcha','false');if(m){fd.append('_replyto',m);fd.append('email',m);fd.append('_autoresponse','Bonjour, votre demande de débarras a bien été reçue par Émile Mayer. Il vous rappelle pour une estimation personnalisée. Pour une demande urgente : 07 60 47 00 29.');}
+   var fd=new FormData();fd.append('_subject','Simulateur débarras : '+(S.a.commune||''));fd.append('_template','table');fd.append('_captcha','false');if(m){fd.append('_replyto',m);fd.append('email',m);}
    fd.append('Nom',n);fd.append('Téléphone',t);fd.append('E-mail',m);['logement','surface','encombrement','commune','contexte'].forEach(function(k){fd.append(k,S.a[k]||'');});fd.append('Page',location.pathname);
    var b=e.target.closest('[data-send]');b.disabled=true;b.textContent='Envoi en cours';
    fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||String(j.success)!=='true')throw j;});}).then(function(){

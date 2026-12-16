@@ -345,6 +345,8 @@ ol.ck li::before{content:counter(k);position:absolute;left:0;top:6px;font:600 1.
 .real figure{margin:0}.real img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .real figcaption{padding:10px 0 0;font-size:.92rem;color:var(--mut)}.real figcaption b{display:block;font:600 1.1rem var(--serif);color:var(--ink)}
 @media(max-width:900px){.real{grid-template-columns:1fr 1fr}}@media(max-width:480px){.real{grid-template-columns:1fr}}
+.navf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+@media(max-width:600px){.navf .btn{flex:1}}
 
 /* formulaire */
 .qf{background:var(--wh);padding:clamp(24px,3.4vw,44px);min-height:480px;position:relative}
