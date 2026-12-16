@@ -75,7 +75,7 @@ strong{font-weight:600}
 @media(max-width:400px){.brand small{display:none}}
 
 /* Hero accueil : panneau rouge normand + grande photo */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:calc(100dvh - 78px);max-height:880px;background:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:calc(100dvh - 130px);background:var(--red)}
 .hero .tx{position:relative;background:var(--red);color:var(--iv);padding:clamp(44px,6vw,92px) clamp(28px,5vw,80px) 52px max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));display:flex;flex-direction:column;justify-content:center}
 .hero .crest{width:64px;height:64px;margin-bottom:30px}
 .hero h1{color:var(--iv);font-size:clamp(2.5rem,4.5vw,4.15rem);line-height:1.05;margin-bottom:24px;max-width:14.5ch;font-weight:500}
@@ -103,6 +103,18 @@ strong{font-weight:600}
 .hero .btn:hover{background:#fff;color:var(--red2)}
 .hero .btn.line{background:transparent;color:var(--iv);border-color:rgba(245,241,232,.6)}
 .hero .btn.line:hover{background:var(--iv);color:var(--red)}
+.trio{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(252,201,49,.55)}
+.trio a{display:block;padding:18px 16px 4px 0;color:var(--iv);text-decoration:none}
+.trio i{display:block;font:italic 500 1.05rem var(--serif);color:var(--gold);margin-bottom:6px}
+.trio b{display:block;font:500 1.3rem/1.15 var(--serif)}
+.trio span{display:block;font-size:.88rem;color:#F6E3DA;margin-top:4px;line-height:1.4}
+.trio a:hover b{color:var(--gold)}
+.reasb{background:var(--ink);color:#EDE6DA}
+.reasb ul{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-size:.92rem;font-weight:500}
+.reasb li{position:relative;padding-left:18px}
+.reasb li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--gold)}
+.reasb a{color:#fff;font-weight:600;text-decoration:none}
+@media(max-width:900px){.trio{grid-template-columns:1fr;margin-top:26px}.trio a{display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-bottom:1px solid rgba(252,201,49,.3)}.trio i{grid-row:1/3;margin:2px 0 0}.trio span{margin-top:2px}.reasb ul{flex-direction:column;padding:18px 0}}
 /* Sections */
 .sec{padding:clamp(64px,9vw,120px) 0}
 .sec.tight{padding:clamp(48px,6vw,80px) 0}
@@ -328,6 +340,11 @@ ol.ck li::before{content:counter(k);position:absolute;left:0;top:6px;font:600 1.
 .js [data-r="2"]{transition-delay:.1s}.js [data-r="3"]{transition-delay:.2s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
 
+
+.real{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.real figure{margin:0}.real img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.real figcaption{padding:10px 0 0;font-size:.92rem;color:var(--mut)}.real figcaption b{display:block;font:600 1.1rem var(--serif);color:var(--ink)}
+@media(max-width:900px){.real{grid-template-columns:1fr 1fr}}@media(max-width:480px){.real{grid-template-columns:1fr}}
 
 /* formulaire */
 .qf{background:var(--wh);padding:clamp(24px,3.4vw,44px);min-height:480px;position:relative}
