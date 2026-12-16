@@ -7,8 +7,7 @@ window.dataLayer=window.dataLayer||[];
 function track(ev,p){var o={event:ev};for(var k in (p||{}))o[k]=p[k];window.dataLayer.push(o);}
 /* header */
 var hd=document.querySelector('.hd');
-function onS(){if(hd)hd.classList.toggle('sc',window.scrollY>24);}
-window.addEventListener('scroll',onS,{passive:true});onS();
+(function(){if(!hd||!('IntersectionObserver' in window))return;var s=document.createElement('div');s.style.cssText='position:absolute;top:0;left:0;height:24px;width:1px;pointer-events:none';document.body.prepend(s);new IntersectionObserver(function(e){hd.classList.toggle('sc',!e[0].isIntersecting);}).observe(s);})();
 (function(){var els=[].slice.call(document.querySelectorAll('[data-r]'));if(!els.length)return;
 function all(){els.forEach(function(e){e.classList.add('v');});}
 if(!('IntersectionObserver' in window)){all();return;}
@@ -29,9 +28,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 /* formulaire */
 var TYPES=[
- {id:'estimation',t:'Estimation',h:'Connaître la valeur de meubles ou d’objets'},
- {id:'rachat',t:'Rachat d’objets',h:'Vendre meubles, bijoux, tableaux, collections'},
- {id:'debarras',t:'Débarras de maison',h:'Vide maison, appartement, cave, grenier'},
+ {id:'estimation',t:'Une estimation',h:'Connaître la valeur de meubles ou d’objets'},
+ {id:'rachat',t:'Vendre des objets',h:'Meubles, bijoux, argenterie, tableaux, collections'},
+ {id:'debarras',t:'Débarrasser un logement',h:'Maison, appartement, cave, grenier, local'},
  {id:'succession',t:'Succession',h:'Tri, estimation et débarras après un décès'},
  {id:'autre',t:'Autre demande',h:'Recherche d’un objet, question, projet'}];
 var DISPO=['Matin','Midi','Après-midi','Fin de journée','Samedi','Peu importe'];
