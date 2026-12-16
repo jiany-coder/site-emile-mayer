@@ -45,7 +45,7 @@ document.querySelectorAll('[data-sim]').forEach(function(root){
    fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||String(j.success)!=='true')throw j;});}).then(function(){
     root.innerHTML='<div class="done stp"><p class="q" tabindex="-1">Demande envoyée</p><p>Merci. Émile Mayer vous rappelle au '+esc(t)+' pour organiser l’estimation de votre débarras.</p><p class="qs">Pour une demande urgente : <a href="tel:'+TEL+'">'+PHONE+'</a></p></div>';root.querySelector('.q').focus();
     if(window.dataLayer)window.dataLayer.push({event:'simulateur_envoye'});
-   }).catch(function(){b.disabled=false;b.textContent='Demander mon estimation';var er=root.querySelector('#s-er');er.hidden=false;er.innerHTML='L’envoi n’a pas abouti. Appelez directement Émile Mayer au <a href="tel:'+TEL+'">'+PHONE+'</a>.';});
+   }).catch(function(x){b.disabled=false;b.textContent='Demander mon estimation';var er=root.querySelector('#s-er');er.hidden=false;er.innerHTML=(x&&/activ/i.test(x.message||'')?'Le formulaire est en cours d’activation. ':'L’envoi n’a pas abouti. ')+'Appelez directement Émile Mayer au <a href="tel:'+TEL+'">'+PHONE+'</a>.';});
   }
  });
  draw();
