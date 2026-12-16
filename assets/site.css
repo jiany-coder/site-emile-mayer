@@ -2,11 +2,11 @@
 :root{
  --iv:#F5F1E8;--paper:#FBF9F4;--wh:#FFFDF8;--sand:#ECE5D6;--line:#DED6C6;
  --ink:#292725;--ink2:#3A3734;--mut:#625C54;
- --red:#801F26;--red2:#661820;--gold:#B49359;
+ --red:#B70207;--red2:#93050A;--gold:#B49359;
  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
  --r:2px;--w:1240px;--pad:clamp(20px,4.5vw,56px);
  /* alias pour le formulaire repris */
- --bl:#661820;--bl2:#801F26;--or:#B49359;--bz:#B49359;--gr:#625C54;--ch:#292725;--pi:#DED6C6;--pi2:#ECE5D6
+ --bl:#93050A;--bl2:#B70207;--or:#B49359;--bz:#B49359;--gr:#625C54;--ch:#292725;--pi:#DED6C6;--pi2:#ECE5D6
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
