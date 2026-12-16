@@ -39,10 +39,10 @@ document.querySelectorAll('[data-sim]').forEach(function(root){
    root.querySelector('#s-te').className=telOk(t)?'em':'em on';root.querySelector('#s-me').className=mailOk(m)?'em':'em on';
    if(!telOk(t)||!mailOk(m))return;
    if(root.querySelector('input[name=_honey]').value)return;
-   var fd=new FormData();fd.append('_subject','Simulateur débarras : '+(S.a.commune||''));fd.append('_template','table');fd.append('_captcha','false');if(m)fd.append('_replyto',m);
+   var fd=new FormData();fd.append('_subject','Simulateur débarras : '+(S.a.commune||''));fd.append('_template','table');fd.append('_captcha','false');if(m){fd.append('_replyto',m);fd.append('email',m);fd.append('_autoresponse','Bonjour, votre demande de débarras a bien été reçue par Émile Mayer. Il vous rappelle pour une estimation personnalisée. Pour une demande urgente : 07 60 47 00 29.');}
    fd.append('Nom',n);fd.append('Téléphone',t);fd.append('E-mail',m);['logement','surface','encombrement','commune','contexte'].forEach(function(k){fd.append(k,S.a[k]||'');});fd.append('Page',location.pathname);
    var b=e.target.closest('[data-send]');b.disabled=true;b.textContent='Envoi en cours';
-   fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;
+   fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||String(j.success)!=='true')throw j;});}).then(function(){
     root.innerHTML='<div class="done stp"><p class="q" tabindex="-1">Demande envoyée</p><p>Merci. Émile Mayer vous rappelle au '+esc(t)+' pour organiser l’estimation de votre débarras.</p><p class="qs">Pour une demande urgente : <a href="tel:'+TEL+'">'+PHONE+'</a></p></div>';root.querySelector('.q').focus();
     if(window.dataLayer)window.dataLayer.push({event:'simulateur_envoye'});
    }).catch(function(){b.disabled=false;b.textContent='Demander mon estimation';var er=root.querySelector('#s-er');er.hidden=false;er.innerHTML='L’envoi n’a pas abouti. Appelez directement Émile Mayer au <a href="tel:'+TEL+'">'+PHONE+'</a>.';});
