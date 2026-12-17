@@ -4,8 +4,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)};
 const EMAIL='mayer.emile98@icloud.com';
-const sendMail=(subject,lines)=>{const body=lines.filter(l=>l!==null&&l!==undefined).join('\n');location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
-const sentToast=()=>toast('Votre messagerie va s’ouvrir avec la demande prête : il suffit d’envoyer pour qu’Émile la reçoive.');
+const sendMail=(subject,lines,done)=>{
+ const body=lines.filter(l=>l!==null&&l!==undefined).join('\n');
+ const url='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ let opened=false;const mark=()=>{opened=true};
+ document.addEventListener('visibilitychange',mark,{once:true});
+ addEventListener('blur',mark,{once:true});
+ location.href=url;
+ setTimeout(()=>{document.removeEventListener('visibilitychange',mark);removeEventListener('blur',mark);done(opened)},1300);
+};
+const okToast=()=>toast('✅ Votre messagerie s’est ouverte avec le message prêt : cliquez sur Envoyer pour que votre demande parte à Émile.');
+const koToast=()=>toast('⚠️ Impossible d’ouvrir une messagerie sur cet appareil. Appelez le 07 60 47 00 29 ou écrivez sur WhatsApp.');
 
 if($('burger')&&$('mm')){const mm=$('mm'),set=o=>{mm.hidden=!o;$('burger').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};$('burger').onclick=()=>set(true);$('mmx').onclick=()=>set(false);mm.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 if($('nav'))$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');document.body.style.overflow=''}});
@@ -17,7 +26,7 @@ let wi=0;if($('rot')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)se
 const cb=[['Votre numéro de téléphone','Téléphone','tel'],['Votre nom','Nom et prénom','text'],['Code postal du bien','Code postal ou ville','text']];
 let ci=0;const cv=[];
 if($('cbf')){const cbShow=()=>{$('cblab').textContent=cb[ci][0];const i=$('cb-in');i.placeholder=cb[ci][1];i.type=cb[ci][2];i.value=cv[ci]||'';$('cbbar').style.width=((ci+1)/3*100)+'%';$('cbn').textContent=(ci+1)+' sur 3';$('cbgo').textContent=ci<2?'Suivant':'Me faire rappeler';$('cbgo').className='btn '+(ci<2?'b-line':'b-rouge')};
-$('cbf').addEventListener('submit',e=>{e.preventDefault();const v=$('cb-in').value.trim();if(!ci&&v.replace(/\D/g,'').length<9){$('cb-in').focus();toast('Indiquez un numéro de téléphone valide.');return}if(ci===1&&!v){$('cb-in').focus();toast('Indiquez votre nom.');return}if(ci===2&&!v){$('cb-in').focus();toast('Indiquez votre ville ou code postal.');return}cv[ci]=v;if(ci<2){ci++;cbShow();$('cb-in').focus()}else{sendMail('Demande de rappel - '+(cv[1]||'un visiteur'),['Nom : '+(cv[1]||'-'),'Téléphone : '+(cv[0]||'-'),'Ville / code postal : '+(cv[2]||'-'),'','Demande envoyée depuis antiquitaire-76-27.fr']);sentToast();ci=0;cv.length=0;cbShow()}})}
+$('cbf').addEventListener('submit',e=>{e.preventDefault();const v=$('cb-in').value.trim();if(!ci&&v.replace(/\D/g,'').length<9){$('cb-in').focus();toast('Indiquez un numéro de téléphone valide.');return}if(ci===1&&!v){$('cb-in').focus();toast('Indiquez votre nom.');return}if(ci===2&&!v){$('cb-in').focus();toast('Indiquez votre ville ou code postal.');return}cv[ci]=v;if(ci<2){ci++;cbShow();$('cb-in').focus()}else{const go=$('cbgo');go.disabled=true;go.textContent='Envoi...';sendMail('Demande de rappel - '+(cv[1]||'un visiteur'),['Nom : '+(cv[1]||'-'),'Téléphone : '+(cv[0]||'-'),'Ville / code postal : '+(cv[2]||'-'),'','Demande envoyée depuis antiquitaire-76-27.fr'],opened=>{opened?okToast():koToast();go.disabled=false;ci=0;cv.length=0;cbShow()})}})}
 
 // objets antiquaire
 const objs=[['Mobilier ancien','Armoires, commodes, buffets, sièges','armoire-480'],['Tableaux et peintures','Huiles, aquarelles, gravures, cadres','salon-480'],['Argenterie','Couverts, ménagères, orfèvrerie','argenterie-480'],['Montres anciennes','Gousset, montres de marque, mécaniques',''],['Bronzes et sculptures','Art déco, animaliers, régules','bronze-480'],['Objets de collection','Globes, marine, instruments, jouets','globe-480'],['Porcelaine et faïence','Vases, services, faïences de Rouen','vase-289'],['Bijoux anciens','Bagues, broches, chaînes, or et argent','']];
@@ -40,9 +49,12 @@ if($('estform'))$('estform').addEventListener('submit',e=>{e.preventDefault();
  if(tel.replace(/\D/g,'').length<9){$('es-tel').focus();toast('Indiquez un numéro de téléphone valide.');return}
  if(!ville){$('es-ville').focus();toast('Indiquez votre ville ou code postal.');return}
  if(!msg){$('es-msg').focus();toast('Décrivez votre demande en quelques mots.');return}
- sendMail('Demande d’estimation - '+nom,['Nom : '+nom,'Téléphone : '+tel,email?('Email : '+email):null,'Ville / code postal : '+ville,'','Message :',msg]);
- sentToast();
- $('estform').reset();
+ const btn=$('estform').querySelector('button');btn.disabled=true;btn.textContent='Envoi...';
+ sendMail('Demande d’estimation - '+nom,['Nom : '+nom,'Téléphone : '+tel,email?('Email : '+email):null,'Ville / code postal : '+ville,'','Message :',msg],opened=>{
+  opened?okToast():koToast();
+  btn.disabled=false;btn.textContent='Envoyer ma demande';
+  if(opened)$('estform').reset();
+ });
 });
 
 // estimateur
@@ -63,7 +75,7 @@ const er=()=>{
   if(st.i===0&&st.a[0]==='Je veux seulement vendre des objets'){}
  }else{
   $('ebody').innerHTML=`<h3 style="font-size:clamp(26px,3.4vw,34px)">Votre débarras, en bref</h3><p>Indicatif, confirmé sur place par Émile.</p><ul class="recap">${Q.map((q,i)=>st.a[i]?`<li><span>${q.k}</span><b>${esc(st.a[i])}</b></li>`:'').join('')}</ul><form id="ef" class="fs" novalidate><label for="e-tel">Votre numéro pour être rappelé</label><input class="in" id="e-tel" type="tel" placeholder="Téléphone" autocomplete="tel" inputmode="tel"><button class="btn b-rouge">Demander ma visite</button></form><p class="conf">Visite sans engagement · Devis écrit · Jamais de démarchage.</p><button class="back" id="eredo">Recommencer</button>`;
-  $('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('e-tel').value;if(v.replace(/\D/g,'').length<9){toast('Indiquez un numéro de téléphone valide.');return}sendMail('Demande de visite - estimation en ligne',['Téléphone : '+v,'',...Q.map((q,i)=>st.a[i]?q.k+' : '+st.a[i]:null)]);sentToast();st={i:0,a:[]};er()});
+  $('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('e-tel').value;if(v.replace(/\D/g,'').length<9){toast('Indiquez un numéro de téléphone valide.');return}const btn=$('ef').querySelector('button');btn.disabled=true;btn.textContent='Envoi...';sendMail('Demande de visite - estimation en ligne',['Téléphone : '+v,'',...Q.map((q,i)=>st.a[i]?q.k+' : '+st.a[i]:null)],opened=>{opened?okToast():koToast();st={i:0,a:[]};er()})});
   $('eredo').onclick=()=>{st={i:0,a:[]};er()};
  }
  const b=$('eback');if(b)b.onclick=()=>{st.i--;er()};
