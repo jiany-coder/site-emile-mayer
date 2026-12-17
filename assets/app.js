@@ -3,6 +3,9 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)};
+const EMAIL='mayer.emile98@icloud.com';
+const sendMail=(subject,lines)=>{const body=lines.filter(l=>l!==null&&l!==undefined).join('\n');location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+const sentToast=()=>toast('Votre messagerie va s’ouvrir avec la demande prête : il suffit d’envoyer pour qu’Émile la reçoive.');
 
 if($('burger')&&$('mm')){const mm=$('mm'),set=o=>{mm.hidden=!o;$('burger').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};$('burger').onclick=()=>set(true);$('mmx').onclick=()=>set(false);mm.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 if($('nav'))$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');document.body.style.overflow=''}});
@@ -14,7 +17,7 @@ let wi=0;if($('rot')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)se
 const cb=[['Votre numéro de téléphone','Téléphone','tel'],['Votre nom','Nom et prénom','text'],['Code postal du bien','Code postal ou ville','text']];
 let ci=0;const cv=[];
 if($('cbf')){const cbShow=()=>{$('cblab').textContent=cb[ci][0];const i=$('cb-in');i.placeholder=cb[ci][1];i.type=cb[ci][2];i.value=cv[ci]||'';$('cbbar').style.width=((ci+1)/3*100)+'%';$('cbn').textContent=(ci+1)+' sur 3';$('cbgo').textContent=ci<2?'Suivant':'Me faire rappeler';$('cbgo').className='btn '+(ci<2?'b-line':'b-rouge')};
-$('cbf').addEventListener('submit',e=>{e.preventDefault();const v=$('cb-in').value.trim();if(!ci&&v.replace(/\D/g,'').length<9){$('cb-in').focus();toast('Indiquez un numéro de téléphone valide.');return}cv[ci]=v;if(ci<2){ci++;cbShow();$('cb-in').focus()}else{toast('Maquette : rien n’est envoyé. Sur le site, Émile rappellerait au '+cv[0]+'.');ci=0;cv.length=0;cbShow()}})}
+$('cbf').addEventListener('submit',e=>{e.preventDefault();const v=$('cb-in').value.trim();if(!ci&&v.replace(/\D/g,'').length<9){$('cb-in').focus();toast('Indiquez un numéro de téléphone valide.');return}if(ci===1&&!v){$('cb-in').focus();toast('Indiquez votre nom.');return}if(ci===2&&!v){$('cb-in').focus();toast('Indiquez votre ville ou code postal.');return}cv[ci]=v;if(ci<2){ci++;cbShow();$('cb-in').focus()}else{sendMail('Demande de rappel - '+(cv[1]||'un visiteur'),['Nom : '+(cv[1]||'-'),'Téléphone : '+(cv[0]||'-'),'Ville / code postal : '+(cv[2]||'-'),'','Demande envoyée depuis antiquitaire-76-27.fr']);sentToast();ci=0;cv.length=0;cbShow()}})}
 
 // objets antiquaire
 const objs=[['Mobilier ancien','Armoires, commodes, buffets, sièges','armoire-480'],['Tableaux et peintures','Huiles, aquarelles, gravures, cadres','salon-480'],['Argenterie','Couverts, ménagères, orfèvrerie','argenterie-480'],['Montres anciennes','Gousset, montres de marque, mécaniques',''],['Bronzes et sculptures','Art déco, animaliers, régules','bronze-480'],['Objets de collection','Globes, marine, instruments, jouets','globe-480'],['Porcelaine et faïence','Vases, services, faïences de Rouen','vase-289'],['Bijoux anciens','Bagues, broches, chaînes, or et argent','']];
@@ -29,6 +32,18 @@ if($('zl'))$('zl').innerHTML=[['Le Havre','sur place'],['Sainte-Adresse','4 km']
 
 const faq=[['Combien coûte un débarras ?','Le prix dépend du volume, des accès et de ce qui peut être racheté. Il est fixé après la visite, par écrit. La valeur des objets rachetés vient en déduction.'],['Le débarras peut-il être gratuit ?','Oui, quand la valeur des objets rachetés couvre le coût du vidage. Sinon, cette valeur vient en déduction du prix.'],['Comment faire estimer un objet ancien ?','Envoyez quelques photos ou appelez le 07 60 47 00 29. Émile donne un premier avis sur photos, puis se déplace pour une estimation sur place, sans engagement.'],['Que rachetez-vous ?','Meubles anciens et vintage, argenterie, bijoux, montres, tableaux, objets de marine, pendules, bronzes, faïences, jouets anciens, outils et collections, après examen.'],['Dois-je être présent pour un débarras ?','Pas forcément. Avec un accord écrit précisant ce qui peut partir ou non, vous pouvez être absent.'],['Dans quelles zones intervenez-vous ?','Au Havre et dans son agglomération en priorité, dans toute la Seine-Maritime et dans le Calvados. Un forfait de déplacement peut s’appliquer selon la distance, annoncé avant la visite.'],['Que devient ce qui n’est pas revendu ?','Ce qui peut servir est orienté vers le réemploi quand c’est possible, le reste vers les filières de collecte adaptées.']];
 if($('faql'))$('faql').innerHTML=faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+// vrai formulaire d'estimation
+if($('estform'))$('estform').addEventListener('submit',e=>{e.preventDefault();
+ const nom=$('es-nom').value.trim(),tel=$('es-tel').value.trim(),email=$('es-email').value.trim(),ville=$('es-ville').value.trim(),msg=$('es-msg').value.trim();
+ if(!nom){$('es-nom').focus();toast('Indiquez votre nom.');return}
+ if(tel.replace(/\D/g,'').length<9){$('es-tel').focus();toast('Indiquez un numéro de téléphone valide.');return}
+ if(!ville){$('es-ville').focus();toast('Indiquez votre ville ou code postal.');return}
+ if(!msg){$('es-msg').focus();toast('Décrivez votre demande en quelques mots.');return}
+ sendMail('Demande d’estimation - '+nom,['Nom : '+nom,'Téléphone : '+tel,email?('Email : '+email):null,'Ville / code postal : '+ville,'','Message :',msg]);
+ sentToast();
+ $('estform').reset();
+});
 
 // estimateur
 const Q=[
@@ -48,7 +63,7 @@ const er=()=>{
   if(st.i===0&&st.a[0]==='Je veux seulement vendre des objets'){}
  }else{
   $('ebody').innerHTML=`<h3 style="font-size:clamp(26px,3.4vw,34px)">Votre débarras, en bref</h3><p>Indicatif, confirmé sur place par Émile.</p><ul class="recap">${Q.map((q,i)=>st.a[i]?`<li><span>${q.k}</span><b>${esc(st.a[i])}</b></li>`:'').join('')}</ul><form id="ef" class="fs" novalidate><label for="e-tel">Votre numéro pour être rappelé</label><input class="in" id="e-tel" type="tel" placeholder="Téléphone" autocomplete="tel" inputmode="tel"><button class="btn b-rouge">Demander ma visite</button></form><p class="conf">Visite sans engagement · Devis écrit · Jamais de démarchage.</p><button class="back" id="eredo">Recommencer</button>`;
-  $('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('e-tel').value;if(v.replace(/\D/g,'').length<9){toast('Indiquez un numéro de téléphone valide.');return}toast('Maquette : rien n’est envoyé. Émile rappellerait au '+v+'.');st={i:0,a:[]};er()});
+  $('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('e-tel').value;if(v.replace(/\D/g,'').length<9){toast('Indiquez un numéro de téléphone valide.');return}sendMail('Demande de visite - estimation en ligne',['Téléphone : '+v,'',...Q.map((q,i)=>st.a[i]?q.k+' : '+st.a[i]:null)]);sentToast();st={i:0,a:[]};er()});
   $('eredo').onclick=()=>{st={i:0,a:[]};er()};
  }
  const b=$('eback');if(b)b.onclick=()=>{st.i--;er()};
