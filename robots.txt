@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /
-Sitemap: https://site-emile-mayer.pages.dev/sitemap.xml
+Allow: /
+Sitemap: https://antiquitaire-76-27.fr/sitemap.xml
